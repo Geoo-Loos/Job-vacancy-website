@@ -15,10 +15,11 @@
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="flex h-16 items-center justify-between">
                     <div class="flex items-center">
-                        <div class="flex-shrink-0">
-                            <img class="h-20 w-22" src="{{ asset('images/Logo01.png')}}"
-                                 alt="Your Company">
+                        <div class="shrink-0 flex items-center gap-1">
+                            <img class="h-12 w-auto" src="{{ asset('images/Imagem.png')}}" alt="Your Company">
+                                      <div class="  mr-10 text-xl font-bold bg-gradient-to-r from-purple-600 to-emerald-500 bg-clip-text text-transparent">Conect</div>
                         </div>
+
                         <div class="hidden md:block">
                             <div class="ml-10 flex items-baseline space-x-4">
                                 <x-nav-link href="/" :active="request()->is('/')">Home</x-nav-link>

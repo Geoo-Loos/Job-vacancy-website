@@ -15,6 +15,9 @@ return new class extends Migration
             $table->id();
             $table->foreignIdFor(\App\Models\User::class);
             $table->string('name');
+            $table->string('phone_number');
+            $table->string('industry');
+            $table->string('e-mail')->unique();
             $table->timestamps();
         });
     }
