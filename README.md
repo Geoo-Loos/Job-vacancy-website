@@ -1,8 +1,9 @@
-# 💼 Job Board — 30 Days to Learn Laravel
+<!-- Troque pelo nome novo do projeto quando escolher -->
+# 💼 Job Board Laravel
 
 Plataforma de vagas de emprego feita com **Laravel 11**, em que empresas publicam, editam e removem vagas, e qualquer visitante pode navegar pelas oportunidades.
 
-Comecei este projeto seguindo o curso [30 Days to Learn Laravel](https://laracasts.com/series/30-days-to-learn-laravel-11) da Laracasts e fui além dele: **coloquei todo o ambiente em containers Docker** (Apache + PHP 8.2 + MySQL 8).
+> 📘 O projeto começou como o exercício do curso [30 Days to Learn Laravel](https://laracasts.com/series/30-days-to-learn-laravel-11) (Laracasts) e está evoluindo para uma plataforma completa de vagas. O que construí além do curso está na seção [O que construí além do curso](#-o-que-construí-além-do-curso).
 
 <!-- Quando fizer o deploy, troque o link abaixo -->
 🔗 **Demo:** _em breve_
@@ -25,6 +26,18 @@ Comecei este projeto seguindo o curso [30 Days to Learn Laravel](https://laracas
 - **Componentes Blade reutilizáveis** (`x-layout`, `x-form-field`, `x-form-input`, `x-nav-link`, `x-button`…)
 - **Factories e seeders** com Faker para gerar usuários, empresas e vagas falsas
 - `Model::preventLazyLoading()` ativado para pegar consultas ineficientes ainda em desenvolvimento
+
+## 🧩 O que construí além do curso
+
+O curso ensina a base (rotas, Eloquent, autenticação, Policies e filas). Por conta própria, eu acrescentei:
+
+- **Ambiente 100% em Docker**: montei o `Dockerfile` (PHP 8.2 + Apache + `pdo_mysql` + `mod_rewrite`), o vhost do Apache e o `docker-compose` com MySQL 8 e volume persistente, usando a senha do banco por variável de ambiente. Assim, o projeto roda sem PHP, Composer ou Node instalados na máquina.
+<!-- Adicione aqui cada funcionalidade nova, por exemplo:
+- **Dois tipos de conta (candidato e empresa)**: tela de escolha antes do cadastro; só empresas publicam vagas (Policy `create`)
+- **Candidaturas**: candidatos se candidatam às vagas, e a empresa vê a lista de candidatos
+- **Testes de feature** com PHPUnit/Pest cobrindo autorização e validação
+- **Deploy** em produção
+-->
 
 ## 🛠️ Stack
 
@@ -116,10 +129,11 @@ Acesse **http://localhost:8080** 🎉
 
 ## 🧭 Próximos passos
 
+- [ ] Dois tipos de conta: candidato e empresa, com tela de escolha no cadastro
+- [ ] Candidaturas às vagas e painel de candidatos para a empresa
 - [ ] Testes de feature (autorização, validação, CRUD)
 - [ ] Busca e filtro de vagas
 - [ ] Deploy público
-- [ ] Vincular automaticamente um employer a cada novo usuário cadastrado
 
 ## 📚 O que aprendi
 
@@ -135,4 +149,4 @@ Feito por **[Seu Nome]** · [GitHub](https://github.com/Geoo-Loos) · <!-- [Link
 
 ---
 
-Projeto baseado no curso [30 Days to Learn Laravel](https://laracasts.com/series/30-days-to-learn-laravel-11), de Jeffrey Way (Laracasts).
+A base do projeto veio do curso [30 Days to Learn Laravel](https://laracasts.com/series/30-days-to-learn-laravel-11), de Jeffrey Way (Laracasts). As melhorias listadas em "O que construí além do curso" são de minha autoria.
