@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('phone_number');
             $table->string('industry');
             $table->string('e-mail')->unique();
+            $table->string('logo');
             $table->timestamps();
         });
     }
