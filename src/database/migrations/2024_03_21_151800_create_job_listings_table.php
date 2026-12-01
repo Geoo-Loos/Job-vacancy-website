@@ -18,9 +18,11 @@ return new class extends Migration
             $table->string('title');
             $table->string('salary');
             $table->string('location');
-            $table->string('schedule')->default('Full Time');
-            $table->string('url');
-            $table->boolean('featured')->default(false);
+            $table->string('level');
+            $table->unsignedTinyInteger('steps');
+            $table->json('tags')->nullable();
+            $table->text('description');
+            $table->unsignedSmallInteger('repost_count')->default(0);
             $table->timestamps();
         });
     }

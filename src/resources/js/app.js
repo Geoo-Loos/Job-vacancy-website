@@ -1,4 +1,7 @@
 import './bootstrap';
 import "../css/app.css";
+import Alpine from 'alpinejs';
 
-// alert('hello from the JS');
+window.Alpine = Alpine;
+Alpine.start();
+

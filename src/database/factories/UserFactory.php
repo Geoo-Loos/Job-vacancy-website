@@ -42,4 +42,9 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
+
+    public function bot(string $persona): static
+    {
+        return $this->state(fn ()=>['is_bot'=>true,'persona'=>$persona]);
+    }
 }

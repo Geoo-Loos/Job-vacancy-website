@@ -5,19 +5,27 @@
     <meta name="viewport"
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>My Website</title>
-    @vite(['resources/js/app.js'])
+    <title>VagaFantasma| Omaior Portal de Vagas que Não Existem</title>
+
+      <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+      @vite(['resources/js/app.js'])
 </head>
 
 <body class="h-full">
     <div class="min-h-full">
-        <nav class="bg-gray-800">
+        <nav class="bg-gray-800"  x-data="{ open: false }" @click.outside="open = false">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="flex h-16 items-center justify-between">
                     <div class="flex items-center">
-                        <div class="shrink-0 flex items-center gap-1">
-                            <img class="h-12 w-auto" src="{{ asset('images/Imagem.png')}}" alt="Your Company">
-                                      <div class="  mr-10 text-xl font-bold bg-gradient-to-r from-purple-600 to-emerald-500 bg-clip-text text-transparent">Conect</div>
+                        <div class="shrink-0 flex items-center gap-1 mr-10">
+                            <img class="h-12 w-auto" src="{{ asset('images/Logo001.png')}}" alt="Your Company">
+                                      <div class="flex itens-center"><p class="text-xl font-bold bg-gradient-to-r from-purple-600 to-emerald-500 bg-clip-text text-transparent">Ghosting</p><p class="text-xl font-bold text-purple-600">Net</p ></div>
                         </div>
 
                         <div class="hidden md:block">
@@ -41,24 +49,51 @@
 
                                         <x-form-button>Log Out</x-form-button>
                                     </form>
-                            @endauth
+
+                             <div class="border-t border-gray-700 pb-3 pt-4 ml-10">
+                    <div class="shrink-0 flex items-center gap-1">
+                        <div class="flex-shrink-0">
+                            <img class="h-10 w-10 rounded-full" src="https://laracasts.com/images/lary-ai-face.svg"
+                                 alt="">
                         </div>
+                        <div class="ml-3">
+                            <div class="text-base font-medium leading-none text-white">{{auth()->user()->first_name}}</div>
+                            <div class="text-sm font-medium leading-none text-gray-400">{{auth()->user()->email}}</div>
+                        </div>
+                        <button type="button"
+                                class="relative ml-auto flex-shrink-0 rounded-full bg-gray-800 p-1 text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800">
+                            <span class="absolute -inset-1.5"></span>
+                            <span class="sr-only">View notifications</span>
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                 stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                      d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/>
+                            </svg>
+                        </button>
                     </div>
+                </div>
+                        </div>
+
+                    </div>
+                      @endauth
                     <div class="-mr-2 flex md:hidden">
                         <!-- Mobile menu button -->
                         <button type="button"
+                                @click="open= !open"
+                                :aria-expanded="open"
+                                aria-controls="mibile-menu"
                                 class="relative inline-flex items-center justify-center rounded-md bg-gray-800 p-2 text-gray-400 hover:bg-gray-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800"
                                 aria-controls="mobile-menu" aria-expanded="false">
                             <span class="absolute -inset-0.5"></span>
                             <span class="sr-only">Open main menu</span>
                             <!-- Menu open: "hidden", Menu closed: "block" -->
-                            <svg class="block h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            <svg :class="open ? 'hidden' : 'block' " class="block h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                  stroke="currentColor" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                       d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
                             </svg>
                             <!-- Menu open: "block", Menu closed: "hidden" -->
-                            <svg class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            <svg :class="open ? 'block' : 'hidden'" class=" h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                  stroke="currentColor" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                             </svg>
@@ -68,7 +103,7 @@
             </div>
 
             <!-- Mobile menu, show/hide based on menu state. -->
-            <div class="md:hidden" id="mobile-menu">
+            <div x-show="open" x-cloak  class="md:hidden" id="mobile-menu">
                 <div class="space-y-1 px-2 pb-3 pt-2 sm:px-3">
                     <!-- Current: "bg-gray-900 text-white", Default: "text-gray-300 hover:bg-gray-700 hover:text-white" -->
                     <a href="/" class="bg-gray-900 text-white block rounded-md px-3 py-2 text-base font-medium"
@@ -102,13 +137,13 @@
                 </div>
             </div>
         </nav>
+           <div class="mx-auto">
+                <h1 class="">{{ $observation ?? '' }}</h1>
 
+            </div>
         <header class="bg-white shadow">
             <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 sm:flex sm:justify-between">
                 <h1 class="text-3xl font-bold tracking-tight text-gray-900">{{ $heading }}</h1>
-                       @auth
-                <x-button href="/jobs/create">Create Job</x-button>
-                       @endauth
             </div>
         </header>
 
