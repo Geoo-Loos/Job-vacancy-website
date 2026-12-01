@@ -9,7 +9,23 @@
      </div>
          </x-slot:observation>
     <x-slot:heading>
-       <x-button href="/jobs/create">Enviar Currículo Para o Limbo</x-button>
+        <div>
+         <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+                    <a href="#vagas" class="text-brand-600 font-semibold flex items-center gap-1.5">
+                        Vagas Fantasmas
+                        <span class="bg-brand-100 text-brand-700 text-[10px] px-1.5 py-0.5 rounded-full font-bold">9.999+</span>
+                    </a>
+                    <a href="#empresas" class="hover:text-slate-900 transition-colors">Empresas que Ignoram</a>
+                    <button onclick="openGupySimulator()" class="hover:text-slate-900 transition-colors flex items-center gap-1">
+                        Simulador de Gupy
+                        <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                    </button>
+                    <a href="#estatisticas" class="hover:text-slate-900 transition-colors">Estatísticas de Ghosting</a>
+                    <div class="ml-40"> <x-button href="/jobs/create">Enviar Currículo Para o Limbo</x-button></div>
+
+                </nav>
+     
     </x-slot:heading>
+
 
 </x-layout>
