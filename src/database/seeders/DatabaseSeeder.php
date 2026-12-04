@@ -20,6 +20,9 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
-        $this->call(JobSeeder::class);
+        $this->call([
+            FakeJobsSeeder::class,
+            JobSeeder::class
+            ]);
     }
 }

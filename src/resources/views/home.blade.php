@@ -142,6 +142,7 @@
                 <!-- Container onde os cards das vagas serão renderizados via JS -->
                 <div id="jobs-container" class="space-y-4">
                     <!-- Injetado via JavaScript -->
+                    teste
                 </div>
 
                 <!-- Estado Vazio (Caso o filtro não encontre nada) -->

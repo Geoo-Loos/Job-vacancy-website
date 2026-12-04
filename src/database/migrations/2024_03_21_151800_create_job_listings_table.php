@@ -14,16 +14,22 @@ return new class extends Migration
         Schema::create('job_listings', function (Blueprint $table) {
                $table->ulid('id')->primary();
 //            $table->unsignedBigInteger('employer_id');
-            $table->foreignIdFor(\App\Models\Employer::class);
-            $table->string('title');
-            $table->string('salary');
-            $table->string('location');
-            $table->string('level');
-            $table->unsignedTinyInteger('steps');
-            $table->json('tags')->nullable();
-            $table->text('description');
-            $table->unsignedSmallInteger('repost_count')->default(0);
-            $table->timestamps();
+           $table->foreignIdFor(\App\Models\Employer::class)->constrained()->cascadeOnDelete();
+           $table->string('title');
+           $table->string('company'); // pode manter como cache do nome da empresa ou puxar via $job->employer->name
+           $table->string('logo');
+           $table->string('logoBg');
+           $table->string('location');
+           $table->string('level');
+           $table->string('salary');
+           $table->dateTime('postedAt');
+           $table->unsignedInteger('applicants')->default(0);
+           $table->unsignedTinyInteger('steps')->default(1);
+           $table->json('tags')->nullable();
+           $table->text('description');
+$table->json('benefits')->nullable();
+$table->unsignedSmallInteger('repost_count')->default(0);
+$table->timestamps();
         });
     }
 

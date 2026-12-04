@@ -70,21 +70,21 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="input-name" class="block text-xs font-bold text-slate-700 mb-1">Nome Completo (como consta nos boletos) *</label>
-                        <input type="text" name="name" id="input-name" oninput="updatePreview()" required placeholder="Ex: João da Silva Cansado"
+                        <label for="name" class="block text-xs font-bold text-slate-700 mb-1">Nome Completo (como consta nos boletos) *</label>
+                        <input type="text" name="name" id="name" oninput="updatePreview()" required placeholder="Ex: João da Silva Cansado"
                             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all">
                     </div>
                     <div>
-                        <label for="input-role" class="block text-xs font-bold text-slate-700 mb-1">Cargo Pretendido (Buzzword) *</label>
-                        <input type="text" name="role" id="input-role" oninput="updatePreview()" required placeholder="Ex: Ninja Full-Stack Rockstar"
+                        <label for="role" class="block text-xs font-bold text-slate-700 mb-1">Cargo Pretendido (Buzzword) *</label>
+                        <input type="text" name="role" id="role" oninput="updatePreview()" required placeholder="Ex: Ninja Full-Stack Rockstar"
                             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="input-zodiac" class="block text-xs font-bold text-slate-700 mb-1">Signo & Ascendente (Eliminatório) *</label>
-                        <select name="zodiac" id="input-zodiac" onchange="updatePreview()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all">
+                        <label for="zodiac" class="block text-xs font-bold text-slate-700 mb-1">Signo & Ascendente (Eliminatório) *</label>
+                        <select name="zodiac" id="zodiac" onchange="updatePreview()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all">
                             <option value="Capricórnio (Workaholic Nato)">Capricórnio (Workaholic Nato)</option>
                             <option value="Áries (Responde e-mail com passivo-agressividade)">Áries (Passivo-agressivo no Slack)</option>
                             <option value="Peixes (Chora no banheiro do escritório)">Peixes (Chora no banheiro da firma)</option>
@@ -93,8 +93,8 @@
                         </select>
                     </div>
                     <div>
-                        <label for="input-salary" class="block text-xs font-bold text-slate-700 mb-1">Pretensão Salarial *</label>
-                        <select name="salary" id="input-salary" onchange="updatePreview()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all">
+                        <label for="salary" class="block text-xs font-bold text-slate-700 mb-1">Pretensão Salarial *</label>
+                        <select name="salary" id="salary" onchange="updatePreview()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all">
                             <option value="Salário Emocional + Elogios">Salário Emocional + Elogios</option>
                             <option value="R$ 1.412,00 PJ (Sem férias nem 13º)">R$ 1.412,00 PJ (Sem férias nem 13º)</option>
                             <option value="Pago para trabalhar pela experiência">Pago para trabalhar pela experiência</option>
@@ -106,10 +106,10 @@
                 <!-- Slider de Resiliência -->
                 <div class="pt-2">
                     <div class="flex justify-between items-center mb-1.5">
-                        <label for="input-resilience" class="text-xs font-bold text-slate-700">Nível de Resiliência a Reuniões Inúteis:</label>
+                        <label for="resilience" class="text-xs font-bold text-slate-700">Nível de Resiliência a Reuniões Inúteis:</label>
                         <span id="resilience-label" class="text-xs font-extrabold text-brand-600 bg-brand-50 px-2.5 py-0.5 rounded-full">85% — Aguento 4h de Daily</span>
                     </div>
-                    <input type="range" name="resilience" id="input-resilience" min="0" max="100" value="85" oninput="updateResilience(this.value)"
+                    <input type="range" name="resilience" id="resilience" min="0" max="100" value="85" oninput="updateResilience(this.value)"
                         class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
                     <div class="flex justify-between text-[10px] text-slate-400 mt-1">
                         <span>0% (Mando e-mail)</span>
@@ -128,13 +128,13 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="input-company" class="block text-xs font-bold text-slate-700 mb-1">Última Empresa Tóxica *</label>
-                        <input type="text" name="company" id="input-company" oninput="updatePreview()" required placeholder="Ex: Família & Negócios Holding S.A."
+                        <label for="company" class="block text-xs font-bold text-slate-700 mb-1">Última Empresa Tóxica *</label>
+                        <input type="text" name="company" id="company" oninput="updatePreview()" required placeholder="Ex: Família & Negócios Holding S.A."
                             class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all">
                     </div>
                     <div>
-                        <label for="input-exp-years" class="block text-xs font-bold text-slate-700 mb-1">Tempo de Experiência (para vaga Júnior) *</label>
-                        <select name="exp_years" id="input-exp-years" onchange="updatePreview()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all">
+                        <label for="exp-years" class="block text-xs font-bold text-slate-700 mb-1">Tempo de Experiência (para vaga Júnior) *</label>
+                        <select name="exp_years" id="exp-years" onchange="updatePreview()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all">
                             <option value="12 anos (Ainda considerado Júnior)">12 anos (Ainda considerado Júnior)</option>
                             <option value="8 anos + Pós-Doc (Apto para Estágio)">8 anos + Pós-Doc (Apto para Estágio)</option>
                             <option value="25 anos em React (Criado em 2013)">25 anos em React (Criado em 2013)</option>
@@ -144,8 +144,8 @@
                 </div>
 
                 <div>
-                    <label for="input-bio" class="block text-xs font-bold text-slate-700 mb-1">Descreva suas conquistas (use palavras como "Sinergia" e "Disruptivo") *</label>
-                    <textarea name="bio" id="input-bio" rows="3" oninput="updatePreview()" required placeholder="Ex: Reduzi em 40% o tempo de café da equipe entregando projetos impossíveis de madrugada enquanto vestia a camisa da empresa..."
+                    <label for="bio" class="block text-xs font-bold text-slate-700 mb-1">Descreva suas conquistas (use palavras como "Sinergia" e "Disruptivo") *</label>
+                    <textarea name="bio" id="bio" rows="3" oninput="updatePreview()" required placeholder="Ex: Reduzi em 40% o tempo de café da equipe entregando projetos impossíveis de madrugada enquanto vestia a camisa da empresa..."
                         class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all"></textarea>
                 </div>
 
@@ -181,8 +181,8 @@
                 </h2>
 
                 <div>
-                    <label for="input-furniture" class="block text-xs font-bold text-slate-700 mb-1">Se você fosse um móvel do escritório, qual seria e por quê?</label>
-                    <select name="furniture" id="input-furniture" onchange="updatePreview()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all">
+                    <label for="furniture" class="block text-xs font-bold text-slate-700 mb-1">Se você fosse um móvel do escritório, qual seria e por quê?</label>
+                    <select name="furniture" id="furniture" onchange="updatePreview()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all">
                         <option value="Cadeira ergonômica quebrada (suporto qualquer peso)">Uma cadeira ergonômica quebrada (suporto qualquer peso)</option>
                         <option value="Cafeteira expresso (trabalho sob alta pressão)">Uma cafeteira expresso (trabalho sob alta pressão)</option>
                         <option value="Planta de plástico (não preciso de água nem aumento)">Uma planta de plástico (não preciso de água nem aumento)</option>
@@ -313,3 +313,118 @@
         </div>
     </div>
 </x-layout>
+
+    <script>
+        // Simula upload de PDF que é imediatamente descartado
+        function simulatePdfUpload() {
+            const titleEl = document.getElementById('upload-status-title');
+            const subEl = document.getElementById('upload-status-sub');
+            const zone = document.getElementById('fake-dropzone');
+
+            titleEl.textContent = "⏳ Lendo currículo_final_revisado_v12.pdf...";
+            subEl.textContent = "Extraindo informações para bagunçar todos os campos...";
+
+            setTimeout(() => {
+                zone.classList.remove('border-slate-300', 'bg-slate-50');
+                zone.classList.add('border-rose-300', 'bg-rose-50/40');
+                titleEl.innerHTML = `<span class="text-rose-600">❌ Erro proposital ao importar PDF!</span>`;
+                subEl.textContent = "Arquivo descartado com sucesso. Por favor, redigite tudo manualmente abaixo.";
+            }, 800);
+        }
+
+        // Atualiza texto do slider de resiliência
+        function updateResilience(val) {
+            const label = document.getElementById('resilience-label');
+            let desc = "Aguento 4h de Daily";
+            if (val < 30) desc = "Peço demissão no primeiro 'Bom dia'";
+            else if (val < 60) desc = "Mudo meu status para 'Ausente'";
+            else if (val < 90) desc = "Aguento 4h de Daily sem piscar";
+            else desc = "Tatuei o logo da empresa no braço";
+
+            label.textContent = `${val}% — ${desc}`;
+            document.getElementById('prev-resilience').textContent = `${val}%`;
+        }
+
+        // Atualiza a prévia do currículo em tempo real
+        function updatePreview() {
+            const name = document.getElementById('name').value.trim() ||  @json(auth()->user()?->name ?? 'Enzo Gabriel')+" da Silva Cansado";
+            const role = document.getElementById('role').value.trim() || "Ninja Full-Stack Rockstar";
+            const zodiac = document.getElementById('zodiac').value;
+            const salary = document.getElementById('salary').value;
+            const company = document.getElementById('company').value.trim() || "Família & Negócios Holding S.A.";
+            const expYears = document.getElementById('exp-years').value;
+            const bio = document.getElementById('bio').value.trim() || "Profissional altamente resiliente, pronto para vestir a camisa da empresa e aceitar desafios impossíveis sem aumento salarial.";
+            const furniture = document.getElementById('furniture').value.split('(')[0].trim();
+
+            // Iniciais
+            const parts = name.split(' ').filter(Boolean);
+            const initials = parts.length > 1
+                ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+                : name.slice(0, 2).toUpperCase();
+
+            document.getElementById('prev-initials').textContent = initials || "VF";
+            document.getElementById('prev-name').textContent = name;
+            document.getElementById('prev-role').textContent = role;
+            document.getElementById('prev-zodiac').textContent = `✨ ${zodiac}`;
+            document.getElementById('prev-salary').textContent = salary;
+            document.getElementById('prev-company').textContent = company;
+            document.getElementById('prev-exp-years').textContent = expYears;
+            document.getElementById('prev-bio').textContent = `"${bio}"`;
+            document.getElementById('prev-furniture').textContent = furniture;
+
+            // Skills selecionadas
+            const skillsContainer = document.getElementById('prev-skills');
+            const checkedBoxes = document.querySelectorAll('.skill-checkbox:checked');
+            skillsContainer.innerHTML = '';
+
+            if (checkedBoxes.length === 0) {
+                skillsContainer.innerHTML = `<span class="text-[11px] text-slate-400 italic">Nenhuma habilidade marcada (perfil ideal para gerência)</span>`;
+            } else {
+                checkedBoxes.forEach(cb => {
+                    const badge = document.createElement('span');
+                    badge.className = 'px-2.5 py-1 rounded-lg bg-indigo-50 text-brand-700 border border-indigo-100 text-[11px] font-semibold';
+                    badge.textContent = cb.value;
+                    skillsContainer.appendChild(badge);
+                });
+            }
+        }
+
+        // Preenche automaticamente com uma sátira pronta
+        function fillSatiricalPreset() {
+            document.getElementById('name').value = @json(auth()->user()?->first_name ?? 'Enzo Gabriel')+" Burnout da Silva";
+            document.getElementById('role').value = "Estagiário Sênior Full-Cycle Evangelist";
+            document.getElementById('company').value = "Startup Unicórnio Sem Lucro Ltda";
+            document.getElementById('bio').value = "Transformei café frio em planilhas de KPI que ninguém lê. Disponível 24/7 no WhatsApp corporativo e especialista em ouvir 'somos uma família' antes de cortes de verba.";
+            document.getElementById('resilience').value = 98;
+            updateResilience(98);
+            document.querySelectorAll('.skill-checkbox').forEach(cb => cb.checked = true);
+            updatePreview();
+        }
+
+        function resetForm() {
+            document.getElementById('satirical-cv-form').reset();
+            updateResilience(85);
+            updatePreview();
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value.trim() || "Candidato Iludido";
+            document.getElementById('modal-candidate-name').textContent = name.split(' ')[0];
+            const modal = document.getElementById('result-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeResultModal() {
+            const modal = document.getElementById('result-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        window.onload = function() {
+            updatePreview();
+            lucide.createIcons();
+        };
+    </script>
