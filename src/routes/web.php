@@ -15,7 +15,7 @@ Route::get('test', function () {
     return 'Done';
 });
 
-Route::view('/', 'home');
+Route::get('/',[JobController::class, 'home']);
 Route::view('/contact', 'contact');
 
  Route::get('/jobs', [JobController::class, 'index']);

@@ -139,11 +139,46 @@
                     </div>
                 </div>
 
-                <!-- Container onde os cards das vagas serão renderizados via JS -->
-                <div id="jobs-container" class="space-y-4">
-                    <!-- Injetado via JavaScript -->
-                    teste
+              <div id="jobs-container" class="space-y-4">
+    @foreach ($jobs ?? [] as $job)
+        @php
+            $logo = trim((string) ($job->logo ?? ''));
+            $isDefault = $logo === '' || $logo === 'default' || $logo === 'logos/default.png';
+            $isStoredLogo = ! $isDefault && str_starts_with($logo, 'logos/');
+            $initials = \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr((string) ($job->company ?? 'V'), 0, 1));
+        @endphp
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl {{ $job->logoBg }} font-display font-extrabold text-xl flex items-center justify-center shrink-0 shadow-inner overflow-hidden">
+                        @if ($isStoredLogo)
+                            <img src="{{ asset('storage/' . $logo) }}" alt="{{ $job->company }}" class="w-full h-full object-cover">
+                        @elseif ($isDefault)
+                            <span>{{ $initials }}</span>
+                        @else
+                            {{ $logo }}
+                        @endif
+                    </div>
+
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-semibold text-slate-500">{{ $job->company }}</span>
+                            <span class="text-slate-300">•</span>
+                            <span class="text-[11px] text-rose-600 font-medium flex items-center gap-1">
+                                <i data-lucide="repeat" class="w-3 h-3"></i> {{ $job->postedAt }}
+                            </span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-base text-slate-900 mt-1">
+                            {{ $job->title }}
+                        </h3>
+                    </div>
                 </div>
+            </div>
+        </div>
+    @endforeach
+</div>
 
                 <!-- Estado Vazio (Caso o filtro não encontre nada) -->
                 <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">

@@ -20,7 +20,19 @@ class JobFactory extends Factory
         return [
             'title' => fake()->jobTitle(),
             'employer_id' => Employer::factory(),
-            'salary' => '$50,000 USD'
+            'company' => fake()->company(),
+            'logo' => 'logos/default.png',
+            'logoBg' => '#ffffff',
+            'location' => fake()->city(),
+            'level' => fake()->randomElement(['Junior', 'Pleno', 'Senior']),
+            'salary' => '$50,000 USD',
+            'postedAt' => now(),
+            'applicants' => 0,
+            'steps' => 1,
+            'tags' => ['Laravel', 'PHP'],
+            'description' => fake()->paragraph(),
+            'benefits' => ['Remote work', 'Health insurance'],
+            'repost_count' => 0,
         ];
     }
 }

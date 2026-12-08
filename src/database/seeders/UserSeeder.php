@@ -12,8 +12,14 @@ class UserSeeder extends Seeder
 
      public function run(): void
     {
-       User::factory()->bot('recruiter')->create(['first_name' => 'Recrutadora', 'last_name' => 'Automática']);
-       User::factory()->bot('top_voice')->create(['first_name' => 'Enzo', 'last_name' => 'Valentim']);
-       User::factory(5)->bot('candidate')->create();
+       User::factory()->bot('recruiter')->create([
+    'name' => 'Recrutadora Automática',
+]);
+
+User::factory()->bot('top_voice')->create([
+    'name' => 'Enzo Valentim',
+]);
+
+User::factory(5)->bot('candidate')->create();
     }
 }

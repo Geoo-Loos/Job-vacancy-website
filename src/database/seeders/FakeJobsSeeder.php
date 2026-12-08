@@ -3,21 +3,25 @@
 namespace Database\Seeders;
 
 use App\Models\Employer;
-use App\Models\Job;
+use App\Models\User;
+use App\Services\GeminiService;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class FakeJobsSeeder extends Seeder
 {
     public function run(): void
     {
         $now = Carbon::now();
+        $gemini = app(GeminiService::class);
 
         $catalog = [
             [
                 'employer' => [
                     'name' => 'Guyverso Tech S.A.',
-                     'e-mail' =>'justaGuy@gmail.com.br',
+                    'industry' => 'Tecnologia',
+                    'email' => 'justaGuy@gmail.com.br',
                     'logo' => 'G',
                     'logoBg' => 'bg-indigo-100 text-indigo-700',
                 ],
@@ -38,6 +42,8 @@ class FakeJobsSeeder extends Seeder
             [
                 'employer' => [
                     'name' => 'Sinergia Disruptiva Ltda',
+                    'industry' => 'Consultoria',
+                    'email' => 'contato@sinergiadisruptiva.example.com',
                     'logo' => 'S',
                     'logoBg' => 'bg-rose-100 text-rose-700',
                 ],
@@ -58,6 +64,8 @@ class FakeJobsSeeder extends Seeder
             [
                 'employer' => [
                     'name' => 'Startup Unicórnio Sem Lucro',
+                    'industry' => 'Inteligência Artificial',
+                    'email' => 'rh@unicorniosemlucro.example.com',
                     'logo' => 'U',
                     'logoBg' => 'bg-amber-100 text-amber-700',
                 ],
@@ -78,6 +86,8 @@ class FakeJobsSeeder extends Seeder
             [
                 'employer' => [
                     'name' => 'Família & Negócios Holding',
+                    'industry' => 'Holding',
+                    'email' => 'talentos@familianegocios.example.com',
                     'logo' => 'F',
                     'logoBg' => 'bg-emerald-100 text-emerald-700',
                 ],
@@ -98,6 +108,8 @@ class FakeJobsSeeder extends Seeder
             [
                 'employer' => [
                     'name' => 'Agência Fogos de Artifício',
+                    'industry' => 'Marketing & Growth',
+                    'email' => 'vagas@fogosdeartificio.example.com',
                     'logo' => 'A',
                     'logoBg' => 'bg-purple-100 text-purple-700',
                 ],
@@ -118,6 +130,8 @@ class FakeJobsSeeder extends Seeder
             [
                 'employer' => [
                     'name' => 'Banco Dinossauro S.A.',
+                    'industry' => 'Financeiro & Legado',
+                    'email' => 'carreiras@bancodinossauro.example.com',
                     'logo' => 'B',
                     'logoBg' => 'bg-sky-100 text-sky-700',
                 ],
@@ -136,43 +150,106 @@ class FakeJobsSeeder extends Seeder
                 ],
             ],
         ];
-        $botUser = \App\Models\User::firstOrCreate(
-    ['email' => 'bot@vagafantasma.local'],
-    [
-        'name' => 'Bot Corporativo',
-        'password' => bcrypt(\Illuminate\Support\Str::random(24)),
-    ]
-);
+
+        $logoBgs = [
+            'bg-indigo-100 text-indigo-700',
+            'bg-rose-100 text-rose-700',
+            'bg-amber-100 text-amber-700',
+            'bg-emerald-100 text-emerald-700',
+            'bg-purple-100 text-purple-700',
+            'bg-sky-100 text-sky-700',
+        ];
+
+        // Gera 3 itens extras via Gemini e adiciona ao catálogo
+        $extraCount = 3;
+        for ($i = 0; $i < $extraCount; $i++) {
+            try {
+                $generated = $gemini->generateSatiricalJobBot();
+
+                $companyName = data_get($generated, 'employer.name') ?: "Corporação Fantasma #{$i}";
+                $industry = data_get($generated, 'employer.industry') ?: 'Sinergia Corporativa';
+                $fallbackLetter = Str::upper(Str::substr(trim($companyName), 0, 1)) ?: 'V';
+                $logoBg = $logoBgs[$i % count($logoBgs)];
+
+                $logoPrompt = "Logo minimalista e moderno para uma empresa satírica chamada '{$companyName}', do setor '{$industry}'. Fundo limpo, ícone geométrico marcante, sem texto longo, estilo vetor corporativo.";
+                $storedLogo = $gemini->generateAndStoreImage($logoPrompt, 'logos');
+
+                $botName = data_get($generated, 'bot.name');
+                if ($botName) {
+                    $avatarPrompt = "Retrato estilizado de avatar corporativo satírico para '{$botName}', cargo '" . data_get($generated, 'bot.role', 'Top Voice') . "', fundo neutro, estilo ilustração digital.";
+                    $gemini->generateAndStoreImage($avatarPrompt, 'avatars');
+                }
+
+                $catalog[] = [
+                    'employer' => [
+                        'name' => $companyName,
+                        'industry' => $industry,
+                        'email' => Str::slug($companyName) . '-' . Str::lower(Str::random(4)) . '@vagafantasma.local',
+                        'logo' => $storedLogo ?: $fallbackLetter,
+                        'logoBg' => $logoBg,
+                    ],
+                    'job' => [
+                        'title' => data_get($generated, 'job.title') ?: 'Especialista em Alinhamento de Sinergia',
+                        'location' => data_get($generated, 'job.location') ?: 'Remoto (Mora na Empresa)',
+                        'level' => data_get($generated, 'job.level') ?: 'Júnior com 10 anos de exp.',
+                        'salary' => data_get($generated, 'job.salary') ?: 'Salário: A Combinar (Mínimo)',
+                        'postedAt' => $now->copy()->subMinutes(rand(10, 480)),
+                        'applicants' => rand(500, 9500),
+                        'steps' => rand(6, 15),
+                        'repost_count' => rand(5, 70),
+                        'tags' => data_get($generated, 'job.tags') ?: ['Vaga Congelada', 'Processo de 14 Etapas'],
+                        'description' => data_get($generated, 'job.description') ?: 'Vaga fictícia gerada para testar resiliência emocional em processos seletivos.',
+                        'benefits' => data_get($generated, 'job.benefits') ?: ['Café solúvel ilimitado', 'Feedback por vácuo'],
+                    ],
+                ];
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
+
+        $botUser = User::firstOrCreate(
+            ['email' => 'bot@vagafantasma.local'],
+            [
+                'name' => 'Bot Corporativo',
+                'password' => bcrypt(Str::random(24)),
+                'role' => 'bot',
+                'is_bot' => true,
+                'persona' => 'corporate_bot',
+                'salary' => '0',
+                'exp-years' => '0',
+                'bio' => 'Bot automático do sistema.',
+            ]
+        );
+
         foreach ($catalog as $item) {
+            $email = $item['employer']['email'] ?? Str::slug($item['employer']['name']) . '@vagafantasma.local';
 
             $employer = Employer::firstOrCreate(
-               ['e-mail' => $item['employer']['e-mail']],
-    [
-        'user_id'  => $botUser->id,
-        'name'     => $item['employer']['name'],
-        'industry' => $item['employer']['industry'],
-        'logo'     => $item['employer']['logo'],
-        'logoBg'   => $item['employer']['logoBg'],
-    ]
+                ['email' => $email],
+                [
+                    'user_id' => $botUser->id,
+                    'name' => $item['employer']['name'],
+                    'industry' => $item['employer']['industry'] ?? 'Geral',
+                    'logo' => $item['employer']['logo'],
+                    'logoBg' => $item['employer']['logoBg'],
+                ]
             );
 
-
             $employer->jobs()->create([
-                'company'      => $employer->name,
-                'logo'         => $item['employer']['logo'],
-                'logoBg'       => $item['employer']['logoBg'],
-                'title'        => $item['job']['title'],
-                'location'     => $item['job']['location'],
-                'level'        => $item['job']['level'],
-                'salary'       => $item['job']['salary'],
-                'postedAt'     => $item['job']['postedAt'],
-                'applicants'   => $item['job']['applicants'],
-                'steps'        => $item['job']['steps'],
-                'repostCount'  => $item['job']['repost_count'],
+                'company' => $employer->name,
+                'logo' => $item['employer']['logo'],
+                'logoBg' => $item['employer']['logoBg'],
+                'title' => $item['job']['title'],
+                'location' => $item['job']['location'],
+                'level' => $item['job']['level'],
+                'salary' => $item['job']['salary'],
+                'postedAt' => $item['job']['postedAt'],
+                'applicants' => $item['job']['applicants'],
+                'steps' => $item['job']['steps'],
                 'repost_count' => $item['job']['repost_count'],
-                'tags'         => json_encode($item['job']['tags']),
-                'description'  => $item['job']['description'],
-                'benefits'     => json_encode($item['job']['benefits']),
+                'tags' => json_encode($item['job']['tags']),
+                'description' => $item['job']['description'],
+                'benefits' => json_encode($item['job']['benefits']),
             ]);
         }
     }

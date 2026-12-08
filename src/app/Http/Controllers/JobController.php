@@ -11,6 +11,10 @@ use Illuminate\Support\Facades\Mail;
 
 class JobController extends Controller
 {
+     public function home(){
+         $jobs= Job::latest()->take(4)->get();
+        return view('home', ['jobs' => $jobs]);
+    }
     public function index()
     {
         $jobs = Job::with('employer')->latest()->simplePaginate(3);

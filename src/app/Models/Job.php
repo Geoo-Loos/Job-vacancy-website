@@ -17,4 +17,13 @@ class Job extends Model {
     {
         return $this->belongsTo(Employer::class);
     }
+
+    protected function casts(): array
+{
+    return [
+        'tags' => 'array',
+        'benefits' => 'array',
+        'postedAt' => 'datetime',
+    ];
+}
 }

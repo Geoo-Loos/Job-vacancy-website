@@ -18,8 +18,12 @@ class EmployerFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->company(),
             'user_id' => User::factory(),
+            'name' => fake()->company(),
+            'industry' => fake()->jobTitle(),
+            'email' => fake()->unique()->companyEmail(),
+            'logo' => 'logos/default-employer.png',
+            'logoBg' => '#ffffff',
 
         ];
     }

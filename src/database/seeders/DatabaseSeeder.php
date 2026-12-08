@@ -15,9 +15,12 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::factory()->create([
-            'first_name' => 'John',
-            'last_name' => 'Doe',
-            'email' => 'test@example.com',
+    'name' => 'Luiii',
+    'email' => 'Luiii@example.com',
+    'role' => 'developer',
+    'salary' => 'R$ 5.000',
+    'exp-years' => '2',
+    'bio' => 'Desenvolvedor em formação.',
         ]);
 
         $this->call([
